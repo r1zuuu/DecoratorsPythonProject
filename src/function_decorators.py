@@ -1,33 +1,8 @@
-"""
-Functional decorators for the Statistics Logger.
-Implements decorator functionality using Python's function decorator syntax.
-"""
 from functools import wraps
-from typing import Callable, List, TypeVar
-
-T = TypeVar('T')
+from typing import Callable, List
 
 
 def with_mean_statistics(func: Callable[..., str]) -> Callable[..., str]:
-    """
-    Functional decorator that adds mean calculation to a display function.
-    
-    This decorator wraps a display function and prepends the mean of execution
-    times to the output.
-    
-    Args:
-        func: The display function to decorate. Should be a method that has
-              access to get_execution_times() on self.
-    
-    Returns:
-        Callable: The decorated function.
-    
-    Example:
-        >>> class MyLogger:
-        ...     @with_mean_statistics
-        ...     def display(self) -> str:
-        ...         return "Individual results..."
-    """
     @wraps(func)
     def wrapper(self, *args, **kwargs) -> str:
         execution_times: List[float] = self.get_execution_times()
@@ -45,25 +20,6 @@ def with_mean_statistics(func: Callable[..., str]) -> Callable[..., str]:
 
 
 def with_summary_statistics(func: Callable[..., str]) -> Callable[..., str]:
-    """
-    Functional decorator that adds summary statistics to a display function.
-    
-    This decorator wraps a display function and prepends summary statistics
-    (count, sum, min, max) to the output.
-    
-    Args:
-        func: The display function to decorate. Should be a method that has
-              access to get_execution_times() on self.
-    
-    Returns:
-        Callable: The decorated function.
-    
-    Example:
-        >>> class MyLogger:
-        ...     @with_summary_statistics
-        ...     def display(self) -> str:
-        ...         return "Individual results..."
-    """
     @wraps(func)
     def wrapper(self, *args, **kwargs) -> str:
         execution_times: List[float] = self.get_execution_times()
@@ -92,18 +48,6 @@ def with_summary_statistics(func: Callable[..., str]) -> Callable[..., str]:
 
 
 def with_mean_and_summary_statistics(func: Callable[..., str]) -> Callable[..., str]:
-    """
-    Functional decorator that combines mean and summary statistics.
-    
-    This is equivalent to applying both @with_summary_statistics and
-    @with_mean_statistics decorators.
-    
-    Args:
-        func: The display function to decorate.
-    
-    Returns:
-        Callable: The decorated function with both statistics.
-    """
     @wraps(func)
     def wrapper(self, *args, **kwargs) -> str:
         execution_times: List[float] = self.get_execution_times()
@@ -112,7 +56,6 @@ def with_mean_and_summary_statistics(func: Callable[..., str]) -> Callable[..., 
         if not execution_times:
             return original_output
         
-        # Calculate all statistics
         count = len(execution_times)
         total_sum = sum(execution_times)
         min_value = min(execution_times)

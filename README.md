@@ -154,16 +154,6 @@ print(stats.display())
                               └────────────────────┘  └──────────────────────┘
 ```
 
-## ✅ Kryteria Oceniania
-
-| Kryterium | Punkty | Status |
-|-----------|--------|--------|
-| Implementacja diagramu klas | 3 pkt | ✅ |
-| Implementacja dekoratorów - obiektowo | 4 pkt | ✅ |
-| Implementacja dekoratorów - funkcyjnie | 4 pkt | ✅ |
-| Testy dla implementacji diagramu klas | 2 pkt | ✅ |
-| Czysty kod, typowanie | 2 pkt | ✅ |
-
 ## 📝 Licencja
 
 Projekt szkolny - do celów edukacyjnych.
